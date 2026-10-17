@@ -56,7 +56,7 @@ export default function Projects() {
               jonashssantos@gmail.com
             </a>
             <a
-              href="https://www.linkedin.com/in/jonas-henrique-da-silva-santos-b88321160/"
+              href="https://www.linkedin.com/in/jonashssantos/"
               target="_blank"
               rel="noreferrer"
               className="inline-flex border border-white/10 px-4 py-2 text-xs uppercase tracking-widest text-white/80 hover:text-white hover:border-white/20 transition-colors"

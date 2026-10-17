@@ -3,7 +3,7 @@
 **Engenheiro de Software | Desenvolvedor Full Stack**  
 Engenharia de Software @ UPE
 
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-0077B5?style=flat&logo=linkedin&logoColor=white)](https://linkedin.com/in/jonas-henrique-da-silva-santos-b88321160/) [![Email](https://img.shields.io/badge/Email-D14836?style=flat&logo=gmail&logoColor=white)](mailto:jonashssantos@gmail.com)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-0077B5?style=flat&logo=linkedin&logoColor=white)](https://linkedin.com/in/jonashssantos/) [![Email](https://img.shields.io/badge/Email-D14836?style=flat&logo=gmail&logoColor=white)](mailto:jonashssantos@gmail.com)
 
 ---
 
@@ -89,6 +89,6 @@ Universidade de Pernambuco (UPE) • 2022 - 2026
 
 ## Contato
 📧 [jonashssantos@gmail.com](mailto:jonashssantos@gmail.com)  
-💼 [LinkedIn](https://linkedin.com/in/jonas-henrique-da-silva-santos-b88321160/)  
+💼 [LinkedIn](https://linkedin.com/in/jonashssantos/)  
 💻 [WhatsApp](https://wa.me/5587981312850)  
 📄 [Portfolio](https://jonashenriquedev.github.io/portfolio/)

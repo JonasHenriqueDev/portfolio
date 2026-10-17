@@ -49,7 +49,7 @@ export default function Header() {
                   <Github size={18} />
                 </a>
                 <a
-                  href="https://www.linkedin.com/in/jonas-henrique-da-silva-santos-b88321160/"
+                  href="https://www.linkedin.com/in/jonashssantos/"
                   target="_blank"
                   rel="noreferrer"
                   className="text-white/60 hover:text-white transition-colors"
