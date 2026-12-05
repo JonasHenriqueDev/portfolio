@@ -78,9 +78,21 @@ export type Translations = {
       linkedinCta: string
     }
   }
+  publications: {
+    kicker: string
+    title: string
+    items: PublicationItem[]
+  }
   footer: {
     rightsTemplate: string
   }
+}
+
+export type PublicationItem = {
+  title: string
+  venue: string
+  role: string
+  description: string
 }
 
 export const translations: Record<Locale, Translations> = {
@@ -91,6 +103,7 @@ export const translations: Record<Locale, Translations> = {
         { href: '#sobre', label: 'Resumo' },
         { href: '#experiencia', label: 'Experiências' },
         { href: '#skills', label: 'Skills' },
+        { href: '#publicacoes', label: 'Publicações' },
         { href: '#projetos', label: 'Projetos' },
       ],
       contact: 'Contato',
@@ -141,9 +154,13 @@ export const translations: Record<Locale, Translations> = {
             'Interfaces web com Angular, Next.js e Material UI, apps mobile com React Native e APIs REST com Node.js e Express.',
             'Integrações com SMS, RCS, chamadas de voz e assinatura digital com ZapSign.',
             'Diagnóstico de falhas de integração (logs, erros de APIs e webhooks, inconsistências de dados); testes com Postman e documentação com Swagger.',
-            'Regras de negócio e otimização de consultas com procedures SQL; uso de agentes de IA na automação de tarefas de desenvolvimento.',
+            'Gateway de pagamento com Stripe e Asaas para faturas e assinaturas mensais; integração via OAuth 2.0 com os CRMs Pipedrive e HubSpot.',
+            'Procedures, views e queries no SQL Server; arquitetura multitenant para sistemas multiempresa e adequação à LGPD.',
+            'Refatoração de dois sistemas em produção: nova interface em React, responsiva e otimizada, e otimização das consultas ao banco.',
+            'Testes automatizados com Vitest; deploy na AWS e monitoramento de logs e alertas.',
+            'Integração de LLMs em formulários e uso de agentes de IA (Claude Code, Cursor) no desenvolvimento.',
           ],
-          tags: ['TypeScript', 'Node.js', 'Express', 'Angular', 'Next.js', 'React Native', 'Stripe', 'HubSpot', 'Pipedrive', 'n8n', 'SQL'],
+          tags: ['TypeScript', 'Node.js', 'Express', 'Angular', 'Next.js', 'React', 'React Native', 'Stripe', 'Asaas', 'OAuth 2.0', 'HubSpot', 'Pipedrive', 'n8n', 'SQL Server', 'Vitest', 'AWS'],
         },
         {
           period: 'jan/2025 — dez/2025',
@@ -155,8 +172,10 @@ export const translations: Record<Locale, Translations> = {
             'Idempotência com Redis para evitar processamento duplicado de requisições à API.',
             'API REST com NestJS, arquitetura hexagonal e multitenancy, com foco em testabilidade e evolução independente dos módulos.',
             'Padronização do ambiente com Docker e documentação de APIs com Swagger; GitHub e Jira no fluxo de desenvolvimento.',
+            'Testes automatizados com PHPUnit, pipelines de CI/CD com GitHub Actions e deploy na AWS com monitoramento de logs e alertas.',
+            'Design patterns (Facade, Strategy e Singleton) para facilitar a manutenção futura.',
           ],
-          tags: ['PHP', 'Laravel', 'React', 'NestJS', 'PostgreSQL', 'Redis', 'Docker', 'Swagger'],
+          tags: ['PHP', 'Laravel', 'React', 'NestJS', 'PostgreSQL', 'Redis', 'Docker', 'Swagger', 'PHPUnit', 'GitHub Actions', 'AWS'],
         },
         {
           period: 'abr/2024 — dez/2024',
@@ -196,7 +215,7 @@ export const translations: Record<Locale, Translations> = {
       groups: [
         {
           group: 'Linguagens & Back-end',
-          items: ['JavaScript / TypeScript', 'Node.js / Express', 'NestJS', 'PHP / Laravel', 'APIs REST e webhooks', 'Arquitetura hexagonal, multitenancy, RBAC'],
+          items: ['JavaScript / TypeScript', 'Node.js / Express', 'NestJS', 'PHP / Laravel', 'Python / FastAPI', 'APIs REST e webhooks', 'Arquitetura hexagonal, multitenancy, RBAC'],
         },
         {
           group: 'Front-end & Mobile',
@@ -204,19 +223,19 @@ export const translations: Record<Locale, Translations> = {
         },
         {
           group: 'Dados & Cache',
-          items: ['PostgreSQL', 'MySQL', 'SQL (procedures, otimização)', 'Redis (idempotência)'],
+          items: ['PostgreSQL', 'SQL Server', 'MySQL', 'SQL (procedures, views, otimização)', 'Redis (cache e idempotência)'],
         },
         {
           group: 'Integrações',
-          items: ['Stripe (pagamentos e assinaturas)', 'HubSpot / Pipedrive', 'n8n', 'ZapSign', 'SMS / RCS'],
+          items: ['Stripe e Asaas (pagamentos e assinaturas)', 'OAuth 2.0', 'HubSpot / Pipedrive', 'n8n', 'ZapSign', 'SMS / RCS'],
         },
         {
           group: 'Infra & DevOps',
-          items: ['Docker', 'AWS (Lambda / S3)', 'Git / GitHub', 'Jira'],
+          items: ['Docker', 'AWS (Lambda / S3)', 'CI/CD com GitHub Actions', 'Linux, Caddy e systemd', 'Git / GitHub', 'Jira'],
         },
         {
-          group: 'Qualidade & Ferramentas',
-          items: ['Testes', 'Qualidade de Software', 'Postman', 'Swagger', 'Agentes de IA'],
+          group: 'Qualidade & IA',
+          items: ['PHPUnit / Vitest / pytest', 'Qualidade de Software', 'Postman / Swagger', 'LLMs em produção', 'Agentes de IA (Claude Code, Cursor)'],
         },
       ],
     },
@@ -242,6 +261,14 @@ export const translations: Record<Locale, Translations> = {
           featured: true,
         },
         {
+          title: 'Aeonis',
+          description:
+            'Gravador de gameplay open source para Windows, leve e sem conta, nuvem ou telemetria. Captura via Direct3D 11 (Desktop Duplication) e encode na GPU com FFmpeg (NVENC, AMF, Quick Sync), replay buffer, detecção automática de mais de 20 jogos, destaques automáticos em League of Legends e Counter-Strike 2 pelas APIs locais dos jogos e biblioteca com corte sem re-encode.',
+          tags: ['C++20', 'Qt 6', 'QML', 'Direct3D 11', 'FFmpeg', 'WASAPI'],
+          repo: 'https://github.com/jonashenriquedev/aeonis',
+          featured: true,
+        },
+        {
           title: 'Space Blocks — Spheretest',
           description:
             'Mod de Minecraft (Java 1.21.1 / NeoForge) que reproduz o Spheretest de Jeija: um mapa plano finito com bordas conectadas, desenhado como planeta por uma projeção exponencial em shader. Geração de planetas por tipo (terra, deserto, selva, Nether...) sobre o pipeline nativo do jogo, com comandos e interface próprios.',
@@ -256,6 +283,13 @@ export const translations: Record<Locale, Translations> = {
           tags: ['Python', 'SonarQube', 'LLMs', 'Docker', 'PostgreSQL'],
           repo: 'https://github.com/jonashenriquedev/Mimir-Pipeline',
           featured: true,
+        },
+        {
+          title: 'Scanner — interface web para scanservjs',
+          description:
+            'PWA mobile-first em React + Material UI para digitalizar documentos num scanner USB ligado a um Raspberry Pi: PDF de várias páginas, OCR, visualizador de PDF embutido e acesso de qualquer lugar por uma VPS com Caddy e túnel SSH reverso.',
+          tags: ['TypeScript', 'React', 'Material UI', 'PWA', 'Raspberry Pi', 'Caddy'],
+          repo: 'https://github.com/jonashenriquedev/scanner-app',
         },
         {
           title: 'Sistema de Gestão de Pedidos e Estoque',
@@ -280,6 +314,19 @@ export const translations: Record<Locale, Translations> = {
         linkedinCta: 'LinkedIn',
       },
     },
+    publications: {
+      kicker: 'Publicações',
+      title: 'Pesquisa',
+      items: [
+        {
+          title: 'Avaliação de Qualidade de Código em Projetos Open Source',
+          venue: 'XVII Computer on the Beach — Florianópolis/SC, 2026',
+          role: 'Coautor',
+          description:
+            'Artigo apresentado no evento, com orientação do Prof. Victor Ferreira (UPE).',
+        },
+      ],
+    },
     footer: {
       rightsTemplate: '© {year} Jonas Santos. Todos os direitos reservados.',
     },
@@ -291,6 +338,7 @@ export const translations: Record<Locale, Translations> = {
         { href: '#sobre', label: 'About' },
         { href: '#experiencia', label: 'Experience' },
         { href: '#skills', label: 'Skills' },
+        { href: '#publicacoes', label: 'Publications' },
         { href: '#projetos', label: 'Projects' },
       ],
       contact: 'Contact',
@@ -341,9 +389,13 @@ export const translations: Record<Locale, Translations> = {
             'Built web interfaces with Angular, Next.js and Material UI, mobile apps with React Native and REST APIs with Node.js and Express.',
             'Integrated SMS, RCS, voice calls and digital signatures with ZapSign.',
             'Diagnosed integration failures (logs, API and webhook errors, data inconsistencies); tested endpoints with Postman and documented APIs with Swagger.',
-            'Implemented business rules and optimized queries with SQL procedures; used AI agents to automate development tasks.',
+            'Built a payment gateway with Stripe and Asaas for invoices and monthly subscriptions; OAuth 2.0 integration with the Pipedrive and HubSpot CRMs.',
+            'Wrote SQL Server procedures, views and queries; multitenant architecture for multi-company systems and LGPD (Brazilian GDPR) compliance.',
+            'Refactored two production systems: a new responsive, optimized React interface and faster database queries.',
+            'Automated tests with Vitest; deployment on AWS with log and alert monitoring.',
+            'Integrated LLMs into forms and used AI agents (Claude Code, Cursor) in day-to-day development.',
           ],
-          tags: ['TypeScript', 'Node.js', 'Express', 'Angular', 'Next.js', 'React Native', 'Stripe', 'HubSpot', 'Pipedrive', 'n8n', 'SQL'],
+          tags: ['TypeScript', 'Node.js', 'Express', 'Angular', 'Next.js', 'React', 'React Native', 'Stripe', 'Asaas', 'OAuth 2.0', 'HubSpot', 'Pipedrive', 'n8n', 'SQL Server', 'Vitest', 'AWS'],
         },
         {
           period: 'Jan 2025 — Dec 2025',
@@ -355,8 +407,10 @@ export const translations: Record<Locale, Translations> = {
             'Implemented Redis-based idempotency to prevent duplicate processing of API requests.',
             'Built a NestJS REST API with hexagonal architecture and multitenancy, focused on testability and independent module evolution.',
             'Standardized the environment with Docker and documented APIs with Swagger; GitHub and Jira in the development workflow.',
+            'Automated tests with PHPUnit, CI/CD pipelines with GitHub Actions and AWS deployment with log and alert monitoring.',
+            'Applied design patterns (Facade, Strategy and Singleton) to ease future maintenance.',
           ],
-          tags: ['PHP', 'Laravel', 'React', 'NestJS', 'PostgreSQL', 'Redis', 'Docker', 'Swagger'],
+          tags: ['PHP', 'Laravel', 'React', 'NestJS', 'PostgreSQL', 'Redis', 'Docker', 'Swagger', 'PHPUnit', 'GitHub Actions', 'AWS'],
         },
         {
           period: 'Apr 2024 — Dec 2024',
@@ -396,7 +450,7 @@ export const translations: Record<Locale, Translations> = {
       groups: [
         {
           group: 'Languages & Back-end',
-          items: ['JavaScript / TypeScript', 'Node.js / Express', 'NestJS', 'PHP / Laravel', 'REST APIs and webhooks', 'Hexagonal architecture, multitenancy, RBAC'],
+          items: ['JavaScript / TypeScript', 'Node.js / Express', 'NestJS', 'PHP / Laravel', 'Python / FastAPI', 'REST APIs and webhooks', 'Hexagonal architecture, multitenancy, RBAC'],
         },
         {
           group: 'Front-end & Mobile',
@@ -404,19 +458,19 @@ export const translations: Record<Locale, Translations> = {
         },
         {
           group: 'Data & Caching',
-          items: ['PostgreSQL', 'MySQL', 'SQL (procedures, optimization)', 'Redis (idempotency)'],
+          items: ['PostgreSQL', 'SQL Server', 'MySQL', 'SQL (procedures, views, optimization)', 'Redis (caching and idempotency)'],
         },
         {
           group: 'Integrations',
-          items: ['Stripe (payments and subscriptions)', 'HubSpot / Pipedrive', 'n8n', 'ZapSign', 'SMS / RCS'],
+          items: ['Stripe and Asaas (payments and subscriptions)', 'OAuth 2.0', 'HubSpot / Pipedrive', 'n8n', 'ZapSign', 'SMS / RCS'],
         },
         {
           group: 'Infra & DevOps',
-          items: ['Docker', 'AWS (Lambda / S3)', 'Git / GitHub', 'Jira'],
+          items: ['Docker', 'AWS (Lambda / S3)', 'CI/CD with GitHub Actions', 'Linux, Caddy and systemd', 'Git / GitHub', 'Jira'],
         },
         {
-          group: 'Quality & Tools',
-          items: ['Testing', 'Software Quality', 'Postman', 'Swagger', 'AI agents'],
+          group: 'Quality & AI',
+          items: ['PHPUnit / Vitest / pytest', 'Software Quality', 'Postman / Swagger', 'LLMs in production', 'AI agents (Claude Code, Cursor)'],
         },
       ],
     },
@@ -442,6 +496,14 @@ export const translations: Record<Locale, Translations> = {
           featured: true,
         },
         {
+          title: 'Aeonis',
+          description:
+            'Open-source gameplay recorder for Windows: lightweight, with no account, cloud or telemetry. Direct3D 11 (Desktop Duplication) capture and GPU encoding with FFmpeg (NVENC, AMF, Quick Sync), replay buffer, automatic detection of 20+ games, automatic highlights in League of Legends and Counter-Strike 2 through the games\' local APIs, and a library with lossless trimming.',
+          tags: ['C++20', 'Qt 6', 'QML', 'Direct3D 11', 'FFmpeg', 'WASAPI'],
+          repo: 'https://github.com/jonashenriquedev/aeonis',
+          featured: true,
+        },
+        {
           title: 'Space Blocks — Spheretest',
           description:
             "Minecraft mod (Java 1.21.1 / NeoForge) reproducing Jeija's Spheretest: a finite flat map with connected edges, drawn as a planet through an exponential projection in a shader. Typed planet generation (earth, desert, jungle, Nether...) on top of the game's native pipeline, with its own commands and UI.",
@@ -456,6 +518,13 @@ export const translations: Record<Locale, Translations> = {
           tags: ['Python', 'SonarQube', 'LLMs', 'Docker', 'PostgreSQL'],
           repo: 'https://github.com/jonashenriquedev/Mimir-Pipeline',
           featured: true,
+        },
+        {
+          title: 'Scanner — web UI for scanservjs',
+          description:
+            'Mobile-first PWA in React + Material UI for scanning documents on a USB scanner attached to a Raspberry Pi: multi-page PDFs, OCR, a built-in PDF viewer and access from anywhere through a VPS with Caddy and a reverse SSH tunnel.',
+          tags: ['TypeScript', 'React', 'Material UI', 'PWA', 'Raspberry Pi', 'Caddy'],
+          repo: 'https://github.com/jonashenriquedev/scanner-app',
         },
         {
           title: 'Orders & Inventory Management System',
@@ -479,6 +548,19 @@ export const translations: Record<Locale, Translations> = {
         emailCta: 'Email',
         linkedinCta: 'LinkedIn',
       },
+    },
+    publications: {
+      kicker: 'Publications',
+      title: 'Research',
+      items: [
+        {
+          title: 'Avaliação de Qualidade de Código em Projetos Open Source (Code Quality Assessment in Open Source Projects)',
+          venue: 'XVII Computer on the Beach — Florianópolis, Brazil, 2026',
+          role: 'Co-author',
+          description:
+            'Paper presented at the conference, advised by Prof. Victor Ferreira (UPE).',
+        },
+      ],
     },
     footer: {
       rightsTemplate: '© {year} Jonas Santos. All rights reserved.',

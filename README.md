@@ -1,94 +1,49 @@
-# Jonas Santos
+# Portfólio — Jonas Santos
 
-**Engenheiro de Software | Desenvolvedor Full Stack**  
-Engenharia de Software @ UPE
+Site pessoal com resumo, experiências, skills, publicações e projetos, em português e inglês.
 
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-0077B5?style=flat&logo=linkedin&logoColor=white)](https://linkedin.com/in/jonashssantos/) [![Email](https://img.shields.io/badge/Email-D14836?style=flat&logo=gmail&logoColor=white)](mailto:jonashssantos@gmail.com)
+**🔗 [jonashenriquedev.github.io/portfolio](https://jonashenriquedev.github.io/portfolio/)**
 
----
+![React](https://img.shields.io/badge/React_19-20232A?style=flat&logo=react&logoColor=61DAFB)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat&logo=typescript&logoColor=white)
+![Vite](https://img.shields.io/badge/Vite_7-646CFF?style=flat&logo=vite&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS_4-06B6D4?style=flat&logo=tailwindcss&logoColor=white)
+![GitHub Pages](https://img.shields.io/badge/GitHub_Pages-222222?style=flat&logo=githubpages&logoColor=white)
 
-## Sobre
+## Destaques
 
-Engenheiro de Software com 3 anos de experiência em desenvolvimento web full stack especializado em **PHP/Laravel** e **React.js**.
+- **Bilíngue (PT/EN)**: idioma detectado pelo navegador, com botão para alternar e escolha salva no `localStorage`.
+- **Conteúdo separado do layout**: todos os textos ficam em [`src/i18n/translations.ts`](src/i18n/translations.ts), tipados; atualizar o portfólio é editar só esse arquivo.
+- **Sem dependências de UI**: componentes próprios com Tailwind CSS 4 e ícones do `lucide-react`.
+- **SEO básico**: meta description, Open Graph e URL canônica.
 
-## Stack Tecnológico
+## Estrutura
 
-**Backend**  
-PHP • Laravel • NestJS • Java
+```
+src/
+├── components/   # Navbar, Header, About, Experience, Skills, Publications, Projects, Footer
+├── i18n/         # provider de idioma + textos em PT e EN
+├── assets/       # foto de perfil
+└── App.tsx       # ordem das seções
+```
 
-**Frontend**  
-React • TypeScript • Vite • TailwindCSS
+## Rodando localmente
 
-**Banco de Dados**  
-MySQL • PostgreSQL • MongoDB • Redis
+```bash
+npm install
+npm run dev      # http://localhost:5173/portfolio/
+npm run build    # checagem de tipos + build de produção em dist/
+npm run lint
+```
 
-**DevOps & Ferramentas**  
-Docker • Git • GitHub Actions • Nginx
+## Deploy
 
----
+Publicado no GitHub Pages a partir da branch `gh-pages`:
 
-## Projetos em Destaque
-
-### [Sistema de Gestão de Pedidos e Estoque](https://github.com/JonasHenriqueDev/order-mananger-crud)
-
-Sistema fullstack para gerenciamento completo de pedidos, produtos e usuários.
-
-**Características:**
-- Processamento assíncrono via Laravel Horizon
-- Autenticação baseada em tokens
-- Interface moderna com React + Tailwind CSS
-- Alta performance com PostgreSQL + Redis
-
-**Stack:** Laravel • React • Vite • PostgreSQL • Redis • Tailwind CSS
-
-### [Guima Backend](https://github.com/JonasHenriqueDev/guima-backend)
-
-API REST para plataforma de ensino e gestão de conteúdo educacional.
-
-**Características:**
-- Autenticação JWT
-- Sistema de vídeo-aulas
-- Gestão de usuários e perfis
-- API escalável e documentada
-
-**Stack:** Laravel • MySQL • JWT • Swagger • PHPUnit
+```bash
+npm run deploy   # build + publica dist/ com gh-pages
+```
 
 ---
 
-### [TechCycle](https://github.com/JonasHenriqueDev/techcycle)
-
-Plataforma de reciclagem de equipamentos eletrônicos com sistema de pontuação e recompensas.
-
-**Características:**
-- Sistema de gamificação com pontos e recompensas
-- Gestão de coletas e agendamentos
-- Interface mobile responsiva
-- Ranking de usuários
-
-**Stack:** Flutter • Spring • MySQL
-
-**Repositórios:**
-- [Frontend Mobile](https://github.com/JonasHenriqueDev/techcycle)
-- [Backend API](https://github.com/JonasHenriqueDev/techcycle-integracao-sistemas-api)
-
----
-
-
-
-## Formação
-
-**Bacharelado em Engenharia de Software**  
-Universidade de Pernambuco (UPE) • 2022 - 2026
-
-## Idiomas
-
-🇧🇷 Português - Nativo  
-🇺🇸 Inglês - Intermediário B2
-
----
-
-## Contato
-📧 [jonashssantos@gmail.com](mailto:jonashssantos@gmail.com)  
-💼 [LinkedIn](https://linkedin.com/in/jonashssantos/)  
-💻 [WhatsApp](https://wa.me/5587981312850)  
-📄 [Portfolio](https://jonashenriquedev.github.io/portfolio/)
+📫 [LinkedIn](https://www.linkedin.com/in/jonashssantos/) · [GitHub](https://github.com/JonasHenriqueDev)
