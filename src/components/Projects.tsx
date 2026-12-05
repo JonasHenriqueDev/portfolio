@@ -1,5 +1,7 @@
 import { ExternalLink, Github } from 'lucide-react'
 import { useI18n } from '../i18n'
+import type { Locale } from '../i18n'
+import { imageFor } from '../data/projectImages'
 
 type Project = {
   title: string
@@ -11,7 +13,7 @@ type Project = {
 }
 
 export default function Projects() {
-  const { t } = useI18n()
+  const { t, locale } = useI18n()
 
   const featured = t.projects.items.filter((p) => p.featured)
   const rest = t.projects.items.filter((p) => !p.featured)
@@ -28,13 +30,13 @@ export default function Projects() {
 
         <div className="mt-10 grid gap-4">
           {featured.map((p) => (
-            <ProjectCard key={p.title} project={p} featuredBadge={t.projects.featuredBadge} featured />
+            <ProjectCard key={p.title} project={p} featuredBadge={t.projects.featuredBadge} locale={locale} featured />
           ))}
         </div>
 
         <div className="mt-6 grid gap-4 md:grid-cols-2">
           {rest.map((p) => (
-            <ProjectCard key={p.title} project={p} featuredBadge={t.projects.featuredBadge} />
+            <ProjectCard key={p.title} project={p} featuredBadge={t.projects.featuredBadge} locale={locale} />
           ))}
         </div>
 
@@ -74,13 +76,41 @@ function ProjectCard({
   project,
   featured,
   featuredBadge,
+  locale,
 }: {
   project: Project
   featured?: boolean
   featuredBadge: string
+  locale: Locale
 }) {
+  const image = imageFor(project.repo)
+  const src = image ? `${import.meta.env.BASE_URL}projects/${image.file}` : undefined
+
   return (
-    <article className="border border-white/10 bg-white/5 p-6">
+    <article
+      className={`flex flex-col overflow-hidden border border-white/10 bg-white/5 ${
+        featured && image ? 'md:grid md:grid-cols-[1.15fr_1fr]' : ''
+      }`}
+    >
+      {image && src && (
+        <a
+          href={src}
+          target="_blank"
+          rel="noreferrer"
+          className={`group block aspect-[16/10] overflow-hidden border-b border-white/10 bg-black/40 ${
+            featured ? 'md:aspect-auto md:min-h-72 md:border-b-0 md:border-r' : ''
+          }`}
+        >
+          <img
+            src={src}
+            alt={image.alt[locale]}
+            loading="lazy"
+            decoding="async"
+            className="h-full w-full object-cover object-left-top transition-transform duration-500 group-hover:scale-[1.03]"
+          />
+        </a>
+      )}
+      <div className="flex flex-1 flex-col p-6">
       <div className="flex items-start justify-between gap-4">
         <div>
           <div className="flex flex-wrap items-center gap-3">
@@ -131,6 +161,7 @@ function ProjectCard({
             {tag}
           </span>
         ))}
+      </div>
       </div>
     </article>
   )
