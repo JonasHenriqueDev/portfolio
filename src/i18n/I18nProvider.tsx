@@ -5,8 +5,12 @@ import { I18nContext } from './context'
 import type { I18nContextValue } from './context'
 
 function getInitialLocale(): Locale {
-  const fromStorage = localStorage.getItem('locale')
-  if (fromStorage === 'pt' || fromStorage === 'en') return fromStorage
+  try {
+    const fromStorage = localStorage.getItem('locale')
+    if (fromStorage === 'pt' || fromStorage === 'en') return fromStorage
+  } catch {
+    // armazenamento bloqueado: segue o idioma do navegador
+  }
 
   const navLang = (navigator.language || '').toLowerCase()
   if (navLang.startsWith('pt')) return 'pt'
@@ -19,7 +23,11 @@ export function I18nProvider({ children }: { children: React.ReactNode }) {
 
   const setLocale = useCallback((next: Locale) => {
     setLocaleState(next)
-    localStorage.setItem('locale', next)
+    try {
+      localStorage.setItem('locale', next)
+    } catch {
+      // sem armazenamento, a escolha vale só para esta visita
+    }
   }, [])
 
   const toggleLocale = useCallback(() => {
