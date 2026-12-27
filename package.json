@@ -13,7 +13,8 @@
     "deploy": "gh-pages -d dist"
   },
   "dependencies": {
-    "@fontsource-variable/hanken-grotesk": "^6.0.1",
+    "@fontsource/anton": "^6.0.1",
+    "@fontsource/barlow": "^6.0.1",
     "react": "^19.2.0",
     "react-dom": "^19.2.0"
   },

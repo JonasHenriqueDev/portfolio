@@ -1,6 +1,6 @@
 # Portfólio — Jonas Santos
 
-Meu site pessoal, em português e inglês. A abertura simula um pagamento passando entre Stripe, API, Redis e CRM.
+Meu site pessoal, em português e inglês.
 
 **🔗 [jonashenriquedev.github.io/portfolio](https://jonashenriquedev.github.io/portfolio/)**
 
@@ -13,16 +13,14 @@ Meu site pessoal, em português e inglês. A abertura simula um pagamento passan
 
 - **Bilíngue (PT/EN)**: idioma detectado pelo navegador, com botão para alternar e escolha salva no `localStorage`.
 - **Conteúdo separado do layout**: todos os textos ficam em [`src/i18n/translations.ts`](src/i18n/translations.ts), tipados; atualizar o portfólio é editar só esse arquivo.
-- **Diagrama interativo**: [`src/components/Flow.tsx`](src/components/Flow.tsx) mostra um webhook de pagamento e o que acontece quando ele chega repetido.
-- **Tema claro e escuro**: segue a preferência do aparelho.
-- **Só React e CSS**: sem framework de UI, com a fonte Hanken Grotesk servida pelo próprio site.
+- **Só React e CSS**: sem framework de UI, com as fontes Anton e Barlow servidas pelo próprio site.
 - **SEO básico**: meta description, Open Graph e URL canônica.
 
 ## Estrutura
 
 ```
 src/
-├── components/   # Navbar, Hero, Flow, Projects, Work, About, Contact
+├── components/   # Navbar, Hero, Projects, Work, About, Contact
 ├── data/         # links
 ├── i18n/         # provider de idioma + textos em PT e EN
 ├── assets/       # foto de perfil

@@ -1,24 +1,41 @@
+import { useRef } from 'react'
 import { GITHUB, repo, shot } from '../data/links'
 import { useI18n } from '../i18n'
 
 export default function Projects() {
   const { t } = useI18n()
+  const reel = useRef<HTMLUListElement>(null)
+
+  const step = (direction: 1 | -1) => {
+    const list = reel.current
+    const card = list?.querySelector('li')
+    if (!list || !card) return
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    list.scrollBy({ left: direction * (card.offsetWidth + 20), behavior: still ? 'auto' : 'smooth' })
+  }
 
   return (
-    <section id="projetos" className="wrap section">
+    <section id="projetos">
       <div className="section-head">
         <h2>{t.projects.title}</h2>
-        <a href={`${GITHUB}?tab=repositories`}>{t.projects.all}</a>
+        <div className="reel-buttons">
+          <button type="button" onClick={() => step(-1)} aria-label={t.projects.previous}>
+            ←
+          </button>
+          <button type="button" onClick={() => step(1)} aria-label={t.projects.next}>
+            →
+          </button>
+        </div>
       </div>
-      <div className="grid">
+      <ul className="reel" ref={reel}>
         {t.projects.items.map((p) => (
-          <article key={p.repo}>
+          <li key={p.repo}>
             <a className="shot" href={repo(p.repo)} tabIndex={-1}>
-              <img src={shot(p.image)} alt={p.alt} width={1440} height={900} loading="lazy" decoding="async" />
+              <img src={shot(p.image)} alt={p.alt} width={1440} height={900} loading="lazy" />
             </a>
             <h3>{p.name}</h3>
             <p>{p.text}</p>
-            <p className="stack">{p.stack}</p>
+            <p className="soft">{p.stack}</p>
             <div className="actions">
               <a href={repo(p.repo)} aria-label={`${t.projects.code}: ${p.name}`}>
                 {t.projects.code}
@@ -29,9 +46,12 @@ export default function Projects() {
                 </a>
               )}
             </div>
-          </article>
+          </li>
         ))}
-      </div>
+      </ul>
+      <p className="all">
+        <a href={`${GITHUB}?tab=repositories`}>{t.projects.all}</a>
+      </p>
     </section>
   )
 }

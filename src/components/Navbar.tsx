@@ -4,7 +4,7 @@ export default function Navbar() {
   const { t, toggleLocale } = useI18n()
 
   return (
-    <header className="nav wrap">
+    <header className="nav">
       <a href="#conteudo" className="nav-name">
         Jonas Santos
       </a>

@@ -20,26 +20,12 @@ export type Project = {
   download?: boolean
 }
 
-export type Message = { from: number; to: number; text: string }
-
 export type Translations = {
   title: string
   skip: string
   nav: { projects: string; work: string; about: string; contact: string; toggle: string; toggleLabel: string }
-  hero: { headline: string; intro: string; email: string }
-  flow: {
-    title: string
-    lanes: string[]
-    first: Message[]
-    again: Message[]
-    firstResult: string
-    againResult: string
-    running: string
-    pay: string
-    repeat: string
-    note: string
-  }
-  projects: { title: string; code: string; download: string; all: string; items: Project[] }
+  hero: { intro: string; email: string }
+  projects: { title: string; code: string; download: string; all: string; previous: string; next: string; items: Project[] }
   work: { title: string; more: string; jobs: Job[] }
   about: { title: string; text: string; photoAlt: string; facts: { label: string; text: string }[] }
   contact: { title: string; text: string; copy: string; copied: string }
@@ -58,38 +44,16 @@ export const translations: Record<Locale, Translations> = {
       toggleLabel: 'Switch to English',
     },
     hero: {
-      headline: 'Desenvolvedor full stack, com foco em integrações e APIs.',
-      intro: 'Conecto pagamentos, CRMs e sistemas internos com Node.js, TypeScript e Laravel. São mais de três anos de experiência com software em produção.',
-      email: 'Entrar em contato',
-    },
-    flow: {
-      title: 'Um pagamento, quatro sistemas',
-      lanes: ['Stripe', 'API', 'Redis', 'CRM'],
-      first: [
-        { from: 0, to: 1, text: 'Pagamento aprovado' },
-        { from: 1, to: 2, text: 'Já vi este evento?' },
-        { from: 2, to: 1, text: 'Não, é novo' },
-        { from: 1, to: 3, text: 'Atualiza o cliente' },
-        { from: 1, to: 0, text: 'Recebido' },
-      ],
-      again: [
-        { from: 0, to: 1, text: 'O mesmo pagamento' },
-        { from: 1, to: 2, text: 'Já vi este evento?' },
-        { from: 2, to: 1, text: 'Sim, já processado' },
-        { from: 1, to: 0, text: 'Recebido, nada a fazer' },
-      ],
-      firstResult: 'Cliente atualizado no CRM.',
-      againResult: 'Aviso repetido ignorado. Nada foi duplicado.',
-      running: 'Processando…',
-      pay: 'Novo pagamento',
-      repeat: 'Enviar de novo',
-      note: 'Simulação',
+      intro: 'Desenvolvedor full stack. Integro pagamentos, CRMs e APIs em sistemas que já estão em produção.',
+      email: 'Falar comigo',
     },
     projects: {
       title: 'Projetos',
       code: 'Código',
       download: 'Baixar',
       all: 'Ver todos no GitHub',
+      previous: 'Projeto anterior',
+      next: 'Próximo projeto',
       items: [
         {
           name: 'Aeonis',
@@ -238,38 +202,16 @@ export const translations: Record<Locale, Translations> = {
       toggleLabel: 'Mudar para português',
     },
     hero: {
-      headline: 'Full stack developer focused on integrations and APIs.',
-      intro: 'I connect payments, CRMs and internal systems with Node.js, TypeScript and Laravel. Over three years of experience with software in production.',
+      intro: 'Full stack developer. I integrate payments, CRMs and APIs in systems already running in production.',
       email: 'Get in touch',
-    },
-    flow: {
-      title: 'One payment, four systems',
-      lanes: ['Stripe', 'API', 'Redis', 'CRM'],
-      first: [
-        { from: 0, to: 1, text: 'Payment approved' },
-        { from: 1, to: 2, text: 'Seen this event?' },
-        { from: 2, to: 1, text: 'No, it’s new' },
-        { from: 1, to: 3, text: 'Update the customer' },
-        { from: 1, to: 0, text: 'Received' },
-      ],
-      again: [
-        { from: 0, to: 1, text: 'The same payment' },
-        { from: 1, to: 2, text: 'Seen this event?' },
-        { from: 2, to: 1, text: 'Yes, already done' },
-        { from: 1, to: 0, text: 'Received, nothing to do' },
-      ],
-      firstResult: 'Customer updated in the CRM.',
-      againResult: 'Repeated notice ignored. Nothing was duplicated.',
-      running: 'Processing…',
-      pay: 'New payment',
-      repeat: 'Send it again',
-      note: 'Simulation',
     },
     projects: {
       title: 'Projects',
       code: 'Code',
       download: 'Download',
       all: 'See all on GitHub',
+      previous: 'Previous project',
+      next: 'Next project',
       items: [
         {
           name: 'Aeonis',

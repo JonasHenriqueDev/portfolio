@@ -17,7 +17,7 @@ export default function Contact() {
   }
 
   return (
-    <footer id="contato" className="wrap section split">
+    <footer id="contato" className="contact">
       <h2>{t.contact.title}</h2>
       <div>
         <p>{t.contact.text}</p>
