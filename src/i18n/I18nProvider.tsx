@@ -27,18 +27,9 @@ export function I18nProvider({ children }: { children: React.ReactNode }) {
   }, [locale, setLocale])
 
   useEffect(() => {
-    document.documentElement.lang = locale
+    document.documentElement.lang = locale === 'pt' ? 'pt-BR' : 'en'
+    document.title = translations[locale].title
   }, [locale])
-
-  const format = useCallback(
-    (template: string, vars?: Record<string, string | number>) => {
-      if (!vars) return template
-      return Object.keys(vars).reduce((acc, k) => {
-        return acc.replaceAll(`{${k}}`, String(vars[k]))
-      }, template)
-    },
-    [],
-  )
 
   const value = useMemo<I18nContextValue>(() => {
     return {
@@ -46,9 +37,8 @@ export function I18nProvider({ children }: { children: React.ReactNode }) {
       setLocale,
       toggleLocale,
       t: translations[locale],
-      format,
     }
-  }, [locale, setLocale, toggleLocale, format])
+  }, [locale, setLocale, toggleLocale])
 
   return <I18nContext.Provider value={value}>{children}</I18nContext.Provider>
 }

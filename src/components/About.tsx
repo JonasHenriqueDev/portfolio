@@ -1,46 +1,45 @@
+import photo from '../assets/profile.jpg'
 import { useI18n } from '../i18n'
+
+function Rows({ items }: { items: { label: string; text: string }[] }) {
+  return (
+    <dl>
+      {items.map((item) => (
+        <div key={item.label}>
+          <dt>{item.label}</dt>
+          <dd>{item.text}</dd>
+        </div>
+      ))}
+    </dl>
+  )
+}
 
 export default function About() {
   const { t } = useI18n()
 
   return (
-    <section id="sobre" className="border-b border-white/10">
-      <div className="mx-auto max-w-5xl px-4 py-16 md:py-20">
-        <div className="grid gap-10 md:grid-cols-2">
-          <div>
-            <p className="text-xs uppercase tracking-[0.2em] text-white/50">
-              {t.about.kicker}
-            </p>
-            <h2 className="mt-3 text-2xl font-semibold text-white md:text-3xl">
-              {t.about.title}
-            </h2>
-            <p className="mt-6 leading-relaxed text-white/70">
-              {t.about.p1}
-            </p>
-            <p className="mt-4 leading-relaxed text-white/70">
-              {t.about.p2}
-            </p>
+    <section id="sobre" className="about">
+      <div className="wrap section">
+        <h2>{t.about.title}</h2>
+        <div className="about-grid">
+          <img src={photo} alt={t.about.photoAlt} width={953} height={953} loading="lazy" />
+          <div className="about-text">
+            {t.about.paragraphs.map((text) => (
+              <p key={text}>{text}</p>
+            ))}
           </div>
-
-          <div className="border border-white/10 bg-white/5 p-6">
-            <div className="grid gap-6">
-              <Item k={t.about.info.locationLabel} v={t.about.info.locationValue} />
-              <Item k={t.about.info.emailLabel} v={t.about.info.emailValue} />
-              <Item k={t.about.info.educationLabel} v={t.about.info.educationValue} />
-              <Item k={t.about.info.languagesLabel} v={t.about.info.languagesValue} />
-            </div>
+        </div>
+        <div className="about-lists">
+          <div>
+            <h3>{t.about.skillsTitle}</h3>
+            <Rows items={t.about.skills} />
+          </div>
+          <div>
+            <h3>{t.about.factsTitle}</h3>
+            <Rows items={t.about.facts} />
           </div>
         </div>
       </div>
     </section>
-  )
-}
-
-function Item({ k, v }: { k: string; v: string }) {
-  return (
-    <div className="flex items-baseline justify-between gap-6 border-b border-white/10 pb-3 last:border-b-0 last:pb-0">
-      <span className="text-xs uppercase tracking-widest text-white/50">{k}</span>
-      <span className="text-sm text-white/80">{v}</span>
-    </div>
   )
 }

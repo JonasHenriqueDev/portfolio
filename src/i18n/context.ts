@@ -6,7 +6,6 @@ export type I18nContextValue = {
   setLocale: (locale: Locale) => void
   toggleLocale: () => void
   t: Translations
-  format: (template: string, vars?: Record<string, string | number>) => string
 }
 
 export const I18nContext = createContext<I18nContextValue | null>(null)
