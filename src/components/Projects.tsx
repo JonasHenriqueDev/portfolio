@@ -32,7 +32,7 @@ function Shot({ file, alt, width = 1440, height = 900 }: { file: string; alt: st
 
 export default function Projects() {
   const { t } = useI18n()
-  const { aeonis, openspeak, vagas } = t.projects
+  const { aeonis, openspeak, scanner } = t.projects
 
   return (
     <section id="projetos">
@@ -69,11 +69,11 @@ export default function Projects() {
       <article className="band clay">
         <div className="wrap">
           <div className="aside flip">
-            <Shot file="automacao-vagas-lista.webp" alt={vagas.alt} width={945} height={573} />
-            <Story item={vagas} name="automacao-vagas" />
+            <Shot file="scanner-app.webp" alt={scanner.alt} />
+            <Story item={scanner} name="scanner-app" />
           </div>
           <ol className="steps">
-            {vagas.steps.map((step) => (
+            {scanner.steps.map((step) => (
               <li key={step.name}>
                 <strong>{step.name}</strong>
                 <span>{step.text}</span>

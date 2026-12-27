@@ -40,7 +40,7 @@ export type Translations = {
     download: string
     aeonis: Feature
     openspeak: Feature
-    vagas: Feature & { steps: { name: string; text: string }[] }
+    scanner: Feature & { steps: { name: string; text: string }[] }
     othersTitle: string
     others: SmallProject[]
     all: string
@@ -182,21 +182,22 @@ export const translations: Record<Locale, Translations> = {
         stack: 'C++20, Qt 6, WebRTC, FFmpeg, Node.js',
         alt: 'OpenSpeak com uma sala aberta e uma transmissão ao vivo sendo assistida',
       },
-      vagas: {
-        name: 'Automação de Vagas',
-        pitch: 'Um currículo sob medida para cada vaga, sem inventar nada.',
+      scanner: {
+        name: 'Scanner',
+        pitch: 'Um scanner USB que virou app de celular.',
         body: [
-          'Modelos de linguagem exageram. Aqui eles só selecionam e reescrevem o que já existe no currículo, e um validador descarta qualquer tecnologia ou número que não esteja no original.',
+          'Digitaliza em PDF de várias páginas, com OCR, de qualquer lugar. O Raspberry Pi abre um túnel até o servidor, então não é preciso mexer no roteador nem ter IP fixo em casa.',
+          'A busca pelo scanner levava uns 7 segundos. Passei a detectar o aparelho direto na porta USB, e o app abre em cerca de 35 ms.',
         ],
         steps: [
-          { name: 'Coleta', text: 'Busca vagas das últimas 24 horas em portais, GitHub e email.' },
-          { name: 'Filtra', text: 'Remove repetidas e as que não servem.' },
-          { name: 'Pontua', text: 'Compara os requisitos com o currículo.' },
-          { name: 'Escreve', text: 'A LLM adapta o texto, sem ver dados pessoais.' },
-          { name: 'Confere', text: 'O validador corta o que não for verdade.' },
+          { name: 'Celular', text: 'O app abre no navegador ou instalado na tela inicial.' },
+          { name: 'Servidor', text: 'O Caddy recebe o pedido e confere a chave de acesso.' },
+          { name: 'Túnel SSH', text: 'Leva o pedido até a rede de casa.' },
+          { name: 'Raspberry Pi', text: 'O scanservjs comanda o aparelho pela USB.' },
+          { name: 'Arquivo', text: 'A cópia vai para o servidor e baixa rápido.' },
         ],
-        stack: 'Python, FastAPI, SQLAlchemy, HTMX, Typst',
-        alt: 'Painel com vagas ordenadas por compatibilidade com o currículo',
+        stack: 'TypeScript, React, Material UI, PWA, Caddy, Raspberry Pi',
+        alt: 'Tela de digitalização com a prévia do documento e as opções de cor, formato e resolução',
       },
       othersTitle: 'Outros projetos',
       others: [
@@ -208,25 +209,11 @@ export const translations: Record<Locale, Translations> = {
           stack: 'Java 21, NeoForge, GLSL',
         },
         {
-          name: 'Scanner',
-          repo: 'scanner-app',
-          image: 'scanner-app.webp',
-          text: 'Transforma um scanner USB ligado a um Raspberry Pi em app de celular, com OCR e acesso de qualquer lugar.',
-          stack: 'TypeScript, React, PWA, Caddy',
-        },
-        {
           name: 'Mimir Pipeline',
           repo: 'Mimir-Pipeline',
           image: 'mimir-pipeline.webp',
           text: 'Meu TCC. Compara correções de código sugeridas a partir do SonarQube, com e sem filtragem por LLM.',
           stack: 'Python, SonarQube, Docker',
-        },
-        {
-          name: 'Default Map',
-          repo: 'deadlock-default-map',
-          image: 'default-map.webp',
-          text: 'Mod de Deadlock que tira a neve do mapa de Natal e mantém as estruturas novas. Cada parte liga e desliga sozinha.',
-          stack: 'C#, .NET Framework',
         },
         {
           name: 'Pedidos e Estoque',
@@ -400,21 +387,22 @@ export const translations: Record<Locale, Translations> = {
         stack: 'C++20, Qt 6, WebRTC, FFmpeg, Node.js',
         alt: 'OpenSpeak with a room open and a live stream being watched',
       },
-      vagas: {
-        name: 'Automação de Vagas',
-        pitch: 'A tailored résumé for every job, with nothing made up.',
+      scanner: {
+        name: 'Scanner',
+        pitch: 'A USB scanner turned into a phone app.',
         body: [
-          'Language models exaggerate. Here they only select and reword what is already in the résumé, and a validator throws out any technology or number that isn’t in the original.',
+          'It scans multi-page PDFs with OCR, from anywhere. The Raspberry Pi opens a tunnel to the server, so there is no router setup and no need for a fixed IP at home.',
+          'Finding the scanner used to take about 7 seconds. I now detect the device directly on the USB port, and the app opens in about 35 ms.',
         ],
         steps: [
-          { name: 'Collect', text: 'Finds jobs from the last 24 hours on boards, GitHub and email.' },
-          { name: 'Filter', text: 'Removes duplicates and poor fits.' },
-          { name: 'Score', text: 'Compares requirements with the résumé.' },
-          { name: 'Write', text: 'The LLM adapts the text without seeing personal data.' },
-          { name: 'Check', text: 'The validator cuts anything untrue.' },
+          { name: 'Phone', text: 'The app opens in the browser or from the home screen.' },
+          { name: 'Server', text: 'Caddy takes the request and checks the access key.' },
+          { name: 'SSH tunnel', text: 'Carries the request to the home network.' },
+          { name: 'Raspberry Pi', text: 'scanservjs drives the device over USB.' },
+          { name: 'File', text: 'A copy goes to the server and downloads fast.' },
         ],
-        stack: 'Python, FastAPI, SQLAlchemy, HTMX, Typst',
-        alt: 'Dashboard listing jobs ranked by how well they match the résumé',
+        stack: 'TypeScript, React, Material UI, PWA, Caddy, Raspberry Pi',
+        alt: 'Scan screen with the document preview and options for color, format and resolution',
       },
       othersTitle: 'More projects',
       others: [
@@ -426,25 +414,11 @@ export const translations: Record<Locale, Translations> = {
           stack: 'Java 21, NeoForge, GLSL',
         },
         {
-          name: 'Scanner',
-          repo: 'scanner-app',
-          image: 'scanner-app.webp',
-          text: 'Turns a USB scanner plugged into a Raspberry Pi into a phone app, with OCR and access from anywhere.',
-          stack: 'TypeScript, React, PWA, Caddy',
-        },
-        {
           name: 'Mimir Pipeline',
           repo: 'Mimir-Pipeline',
           image: 'mimir-pipeline.webp',
           text: 'My undergraduate thesis. It compares code fixes suggested from SonarQube findings, with and without LLM filtering.',
           stack: 'Python, SonarQube, Docker',
-        },
-        {
-          name: 'Default Map',
-          repo: 'deadlock-default-map',
-          image: 'default-map.webp',
-          text: 'A Deadlock mod that removes the snow from the Christmas map and keeps the new structures. Each part switches on or off separately.',
-          stack: 'C#, .NET Framework',
         },
         {
           name: 'Orders and Inventory',
