@@ -9,8 +9,8 @@ export default function Navbar() {
         Jonas Santos
       </a>
       <nav>
-        <a href="#trabalho">{t.nav.work}</a>
         <a href="#projetos">{t.nav.projects}</a>
+        <a href="#experiencia">{t.nav.work}</a>
         <a href="#sobre">{t.nav.about}</a>
         <a href="#contato">{t.nav.contact}</a>
       </nav>

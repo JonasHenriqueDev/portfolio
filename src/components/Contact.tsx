@@ -17,9 +17,9 @@ export default function Contact() {
   }
 
   return (
-    <footer id="contato" className="contact">
-      <div className="wrap">
-        <h2>{t.contact.title}</h2>
+    <footer id="contato" className="wrap section split">
+      <h2>{t.contact.title}</h2>
+      <div>
         <p>{t.contact.text}</p>
         <a className="contact-email" href={`mailto:${EMAIL}`}>
           {EMAIL}
@@ -31,7 +31,6 @@ export default function Contact() {
           <a href={LINKEDIN}>LinkedIn</a>
           <a href={GITHUB}>GitHub</a>
         </div>
-        <p className="sign">Jonas Santos, Garanhuns, PE. {new Date().getFullYear()}</p>
       </div>
     </footer>
   )

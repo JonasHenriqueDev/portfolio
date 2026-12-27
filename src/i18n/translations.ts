@@ -10,60 +10,38 @@ export type Job = {
   stack: string
 }
 
-export type Feature = {
-  name: string
-  pitch: string
-  body: string[]
-  stack: string
-  alt: string
-}
-
-export type SmallProject = {
+export type Project = {
   name: string
   repo: string
-  image?: string
+  image: string
   text: string
   stack: string
+  alt: string
+  download?: boolean
 }
+
+export type Message = { from: number; to: number; text: string }
 
 export type Translations = {
   title: string
   skip: string
-  nav: { work: string; projects: string; about: string; contact: string; toggle: string; toggleLabel: string }
-  hero: { headline: string; intro: string; email: string; projects: string }
-  planet: { alt: string; flat: string; round: string; slider: string; pause: string; play: string; note: string; noteLink: string }
-  work: { title: string; more: string; less: string; jobs: Job[] }
-  projects: {
+  nav: { projects: string; work: string; about: string; contact: string; toggle: string; toggleLabel: string }
+  hero: { headline: string; intro: string; email: string }
+  flow: {
     title: string
-    intro: string
-    code: string
-    download: string
-    aeonis: Feature
-    openspeak: Feature
-    scanner: Feature & { steps: { name: string; text: string }[] }
-    othersTitle: string
-    others: SmallProject[]
-    all: string
+    lanes: string[]
+    first: Message[]
+    again: Message[]
+    firstResult: string
+    againResult: string
+    running: string
+    pay: string
+    repeat: string
+    note: string
   }
-  buffer: {
-    title: string
-    idle: string
-    recording: string
-    saved: string
-    record: string
-    stop: string
-    save: string
-    label: string
-  }
-  about: {
-    title: string
-    paragraphs: string[]
-    photoAlt: string
-    facts: { label: string; text: string }[]
-    factsTitle: string
-    skillsTitle: string
-    skills: { label: string; text: string }[]
-  }
+  projects: { title: string; code: string; download: string; all: string; items: Project[] }
+  work: { title: string; more: string; jobs: Job[] }
+  about: { title: string; text: string; photoAlt: string; facts: { label: string; text: string }[] }
   contact: { title: string; text: string; copy: string; copied: string }
 }
 
@@ -72,34 +50,102 @@ export const translations: Record<Locale, Translations> = {
     title: 'Jonas Santos, desenvolvedor full stack',
     skip: 'Ir para o conteúdo',
     nav: {
-      work: 'Trabalho',
       projects: 'Projetos',
+      work: 'Experiência',
       about: 'Sobre',
       contact: 'Contato',
       toggle: 'EN',
       toggleLabel: 'Switch to English',
     },
     hero: {
-      headline: 'Faço sistemas conversarem entre si.',
-      intro:
-        'Sou Jonas Santos, desenvolvedor full stack em Garanhuns, Pernambuco. Há mais de três anos ligo pagamentos, CRMs e APIs em sistemas que estão em produção.',
-      email: 'Me mande um email',
-      projects: 'Ver projetos',
+      headline: 'Desenvolvedor full stack, com foco em integrações e APIs.',
+      intro: 'Conecto pagamentos, CRMs e sistemas internos com Node.js, TypeScript e Laravel. São mais de três anos de experiência com software em produção.',
+      email: 'Entrar em contato',
     },
-    planet: {
-      alt: 'Planeta feito de blocos, com colinas verdes, um lago e uma cidadezinha de telhados vermelhos',
-      flat: 'Mapa',
-      round: 'Planeta',
-      slider: 'Curvatura do mundo, de mapa plano a planeta',
-      pause: 'Pausar',
-      play: 'Girar',
-      note: 'Este mundo é um mapa plano, dobrado na placa de vídeo. A ideia vem do',
-      noteLink: 'meu mod de Minecraft',
+    flow: {
+      title: 'Um pagamento, quatro sistemas',
+      lanes: ['Stripe', 'API', 'Redis', 'CRM'],
+      first: [
+        { from: 0, to: 1, text: 'Pagamento aprovado' },
+        { from: 1, to: 2, text: 'Já vi este evento?' },
+        { from: 2, to: 1, text: 'Não, é novo' },
+        { from: 1, to: 3, text: 'Atualiza o cliente' },
+        { from: 1, to: 0, text: 'Recebido' },
+      ],
+      again: [
+        { from: 0, to: 1, text: 'O mesmo pagamento' },
+        { from: 1, to: 2, text: 'Já vi este evento?' },
+        { from: 2, to: 1, text: 'Sim, já processado' },
+        { from: 1, to: 0, text: 'Recebido, nada a fazer' },
+      ],
+      firstResult: 'Cliente atualizado no CRM.',
+      againResult: 'Aviso repetido ignorado. Nada foi duplicado.',
+      running: 'Processando…',
+      pay: 'Novo pagamento',
+      repeat: 'Enviar de novo',
+      note: 'Simulação',
+    },
+    projects: {
+      title: 'Projetos',
+      code: 'Código',
+      download: 'Baixar',
+      all: 'Ver todos no GitHub',
+      items: [
+        {
+          name: 'Aeonis',
+          repo: 'aeonis',
+          image: 'aeonis.webp',
+          text: 'Gravador de partidas para Windows, sem conta nem nuvem. A captura e a codificação acontecem na placa de vídeo, e as jogadas importantes de League of Legends e Counter-Strike 2 são marcadas sozinhas.',
+          stack: 'C++20, Qt 6, Direct3D 11, FFmpeg',
+          alt: 'Aeonis com uma partida aberta e os eventos na linha do tempo',
+          download: true,
+        },
+        {
+          name: 'OpenSpeak',
+          repo: 'OpenSpeak',
+          image: 'openspeak.webp',
+          text: 'Transmissão de tela, janela ou câmera direto entre computadores, com servidor próprio para plateias maiores.',
+          stack: 'C++20, Qt 6, WebRTC, Node.js',
+          alt: 'OpenSpeak com uma transmissão ao vivo',
+          download: true,
+        },
+        {
+          name: 'Scanner',
+          repo: 'scanner-app',
+          image: 'scanner-app.webp',
+          text: 'Digitaliza pelo celular, de qualquer lugar, num scanner USB ligado a um Raspberry Pi. Gera PDF de várias páginas com OCR.',
+          stack: 'TypeScript, React, PWA, Caddy',
+          alt: 'Tela de digitalização com prévia do documento',
+        },
+        {
+          name: 'Pedidos e Estoque',
+          repo: 'order-mananger-crud',
+          image: 'order-mananger-crud.webp',
+          text: 'Gestão de pedidos com filas que atualizam o estoque em segundo plano e permissões por perfil.',
+          stack: 'Laravel, PostgreSQL, Redis, React',
+          alt: 'Lista de pedidos com status',
+        },
+        {
+          name: 'TechCycle',
+          repo: 'techcycle-integracao-sistemas-api',
+          image: 'techcycle.webp',
+          text: 'Backend de reciclagem de eletrônicos dividido em microsserviços que se comunicam por Kafka.',
+          stack: 'Java, Spring Cloud, Kafka',
+          alt: 'Microsserviços registrados no Eureka',
+        },
+        {
+          name: 'Mimir Pipeline',
+          repo: 'Mimir-Pipeline',
+          image: 'mimir-pipeline.webp',
+          text: 'Meu TCC: compara correções de código a partir do SonarQube, com e sem filtragem por LLM.',
+          stack: 'Python, SonarQube, Docker',
+          alt: 'Relatório de demonstração do Mimir Pipeline',
+        },
+      ],
     },
     work: {
-      title: 'Trabalho',
-      more: 'Ver mais',
-      less: 'Ver menos',
+      title: 'Experiência',
+      more: 'Detalhes',
       jobs: [
         {
           period: 'fev 2026 até hoje',
@@ -157,154 +203,129 @@ export const translations: Record<Locale, Translations> = {
         },
       ],
     },
-    projects: {
-      title: 'Projetos',
-      intro: 'O que eu construo fora do trabalho, de gravador de gameplay a planeta no Minecraft.',
-      code: 'Código no GitHub',
-      download: 'Baixar para Windows',
-      aeonis: {
-        name: 'Aeonis',
-        pitch: 'Gravador de gameplay que não pesa no jogo.',
-        body: [
-          'Grava partidas no Windows sem conta, nuvem ou telemetria. O quadro é capturado e codificado sem sair da placa de vídeo.',
-          'Em League of Legends e Counter-Strike 2, ele lê as APIs locais dos jogos e marca abates e objetivos na linha do tempo.',
-        ],
-        stack: 'C++20, Qt 6, Direct3D 11, FFmpeg, WASAPI',
-        alt: 'Aeonis com uma partida aberta e os eventos detectados na linha do tempo',
-      },
-      openspeak: {
-        name: 'OpenSpeak',
-        pitch: 'Transmissão de tela entre amigos, no seu próprio servidor.',
-        body: [
-          'Tela, janela ou câmera com áudio, direto de um computador para o outro. Se a plateia cresce, um servidor SFU distribui o vídeo e alivia quem transmite.',
-          'Tem app nativo para Windows com atualização automática, cliente web e um modo sem servidor nenhum, pelo Tailscale.',
-        ],
-        stack: 'C++20, Qt 6, WebRTC, FFmpeg, Node.js',
-        alt: 'OpenSpeak com uma sala aberta e uma transmissão ao vivo sendo assistida',
-      },
-      scanner: {
-        name: 'Scanner',
-        pitch: 'Um scanner USB que virou app de celular.',
-        body: [
-          'Digitaliza em PDF de várias páginas, com OCR, de qualquer lugar. O Raspberry Pi abre um túnel até o servidor, então não é preciso mexer no roteador nem ter IP fixo em casa.',
-          'A busca pelo scanner levava uns 7 segundos. Passei a detectar o aparelho direto na porta USB, e o app abre em cerca de 35 ms.',
-        ],
-        steps: [
-          { name: 'Celular', text: 'O app abre no navegador ou instalado na tela inicial.' },
-          { name: 'Servidor', text: 'O Caddy recebe o pedido e confere a chave de acesso.' },
-          { name: 'Túnel SSH', text: 'Leva o pedido até a rede de casa.' },
-          { name: 'Raspberry Pi', text: 'O scanservjs comanda o aparelho pela USB.' },
-          { name: 'Arquivo', text: 'A cópia vai para o servidor e baixa rápido.' },
-        ],
-        stack: 'TypeScript, React, Material UI, PWA, Caddy, Raspberry Pi',
-        alt: 'Tela de digitalização com a prévia do documento e as opções de cor, formato e resolução',
-      },
-      othersTitle: 'Outros projetos',
-      others: [
-        {
-          name: 'Space Blocks',
-          repo: 'spaceblocks-spheretest',
-          image: '../planet.webp',
-          text: 'Mod de Minecraft que desenha um mapa plano e finito como planeta, com uma projeção exponencial em shader. Reproduz o Spheretest, de Jeija.',
-          stack: 'Java 21, NeoForge, GLSL',
-        },
-        {
-          name: 'Mimir Pipeline',
-          repo: 'Mimir-Pipeline',
-          image: 'mimir-pipeline.webp',
-          text: 'Meu TCC. Compara correções de código sugeridas a partir do SonarQube, com e sem filtragem por LLM.',
-          stack: 'Python, SonarQube, Docker',
-        },
-        {
-          name: 'Pedidos e Estoque',
-          repo: 'order-mananger-crud',
-          image: 'order-mananger-crud.webp',
-          text: 'Gestão de pedidos em que filas baixam o estoque em segundo plano, com permissões por perfil.',
-          stack: 'Laravel, PostgreSQL, Redis, React',
-        },
-        {
-          name: 'TechCycle',
-          repo: 'techcycle-integracao-sistemas-api',
-          image: 'techcycle.webp',
-          text: 'Reciclagem de eletrônicos em microsserviços que se avisam por Kafka, atrás de um gateway.',
-          stack: 'Java, Spring Cloud, Kafka',
-        },
-      ],
-      all: 'Todos os repositórios',
-    },
-    buffer: {
-      title: 'Como ele salva o que já aconteceu',
-      idle: 'O vídeo é gravado em pedaços de 2 segundos. Os 15 mais novos ficam guardados e o resto é descartado. Comece a gravar.',
-      recording: 'Os pedaços verdes são os últimos 30 segundos. Aconteceu algo bom? Salve.',
-      saved: 'Clipe salvo. Os pedaços são só emendados, sem codificar de novo, e por isso leva cerca de 0,25 s.',
-      record: 'Gravar',
-      stop: 'Parar',
-      save: 'Salvar os últimos 30 s',
-      label: 'Demonstração do buffer de replay',
-    },
     about: {
       title: 'Sobre',
-      paragraphs: [
-        'Comecei em 2023, num laboratório da universidade, digitalizando processos administrativos. Desde então trabalho principalmente no ponto em que um sistema encontra outro: o pagamento que precisa virar assinatura, o contato do CRM que precisa virar cobrança.',
-        'Fora do expediente vou para o outro extremo, com vídeo, placa de vídeo e C++. Um lado me ensina a cuidar de regra de negócio, o outro a respeitar cada milissegundo.',
-      ],
+      text: 'Moro em Garanhuns, Pernambuco, e trabalho com desenvolvimento web desde 2023. Hoje estou na Modifique Digital, com integrações de pagamento e CRM. Antes, passei por um ERP para construção civil e pelo backend de uma plataforma de videoaulas.',
       photoAlt: 'Foto de Jonas Santos',
       facts: [
-        { label: 'Formação', text: 'Engenharia de Software na UPE, 2022 a 2026' },
-        { label: 'Artigo', text: 'Coautor de “Avaliação de Qualidade de Código em Projetos Open Source”, XVII Computer on the Beach, 2026' },
-        { label: 'Monitoria', text: 'Qualidade de Software na UPE, março a julho de 2026' },
+        { label: 'Formação', text: 'Engenharia de Software, UPE, 2022 a 2026' },
+        { label: 'Publicação', text: 'Coautor de “Avaliação de Qualidade de Código em Projetos Open Source”, Computer on the Beach, 2026' },
+        { label: 'Monitoria', text: 'Qualidade de Software, UPE, março a julho de 2026' },
         { label: 'Idiomas', text: 'Português nativo e inglês B2' },
-      ],
-      factsTitle: 'Formação e idiomas',
-      skillsTitle: 'Com o que trabalho',
-      skills: [
-        { label: 'Backend', text: 'Node.js, TypeScript, NestJS, Express, PHP, Laravel, Python, FastAPI' },
-        { label: 'Frontend e mobile', text: 'React, Next.js, Angular, Material UI, React Native' },
+        { label: 'Backend', text: 'Node.js, TypeScript, NestJS, Express, PHP, Laravel, Python' },
+        { label: 'Frontend', text: 'React, Next.js, Angular, Material UI, React Native' },
         { label: 'Dados', text: 'PostgreSQL, SQL Server, MySQL, Redis' },
-        { label: 'Integrações', text: 'Stripe, Asaas, HubSpot, Pipedrive, n8n, ZapSign, OAuth 2.0, webhooks' },
+        { label: 'Integrações', text: 'Stripe, Asaas, HubSpot, Pipedrive, n8n, ZapSign, OAuth 2.0' },
         { label: 'Infraestrutura', text: 'AWS, Docker, GitHub Actions, Linux, Caddy' },
-        { label: 'Desktop e vídeo', text: 'C++20, Qt 6, Direct3D 11, FFmpeg, WebRTC' },
       ],
     },
     contact: {
-      title: 'Tem um sistema que precisa falar com outro?',
-      text: 'Me conte o que você está construindo. Vale para vaga, projeto ou só trocar ideia.',
+      title: 'Vamos conversar',
+      text: 'Estou disponível por email e LinkedIn.',
       copy: 'Copiar email',
-      copied: 'Email copiado',
+      copied: 'Copiado',
     },
   },
   en: {
     title: 'Jonas Santos, full stack developer',
     skip: 'Skip to content',
     nav: {
-      work: 'Work',
       projects: 'Projects',
+      work: 'Experience',
       about: 'About',
       contact: 'Contact',
       toggle: 'PT',
       toggleLabel: 'Mudar para português',
     },
     hero: {
-      headline: 'I get systems talking to each other.',
-      intro:
-        'I’m Jonas Santos, a full stack developer in Garanhuns, Brazil. For over three years I’ve been connecting payments, CRMs and APIs in systems running in production.',
-      email: 'Send me an email',
-      projects: 'See projects',
+      headline: 'Full stack developer focused on integrations and APIs.',
+      intro: 'I connect payments, CRMs and internal systems with Node.js, TypeScript and Laravel. Over three years of experience with software in production.',
+      email: 'Get in touch',
     },
-    planet: {
-      alt: 'A planet made of blocks, with green hills, a lake and a small town with red roofs',
-      flat: 'Map',
-      round: 'Planet',
-      slider: 'World curvature, from flat map to planet',
-      pause: 'Pause',
-      play: 'Spin',
-      note: 'This world is a flat map, bent on the graphics card. The idea comes from',
-      noteLink: 'my Minecraft mod',
+    flow: {
+      title: 'One payment, four systems',
+      lanes: ['Stripe', 'API', 'Redis', 'CRM'],
+      first: [
+        { from: 0, to: 1, text: 'Payment approved' },
+        { from: 1, to: 2, text: 'Seen this event?' },
+        { from: 2, to: 1, text: 'No, it’s new' },
+        { from: 1, to: 3, text: 'Update the customer' },
+        { from: 1, to: 0, text: 'Received' },
+      ],
+      again: [
+        { from: 0, to: 1, text: 'The same payment' },
+        { from: 1, to: 2, text: 'Seen this event?' },
+        { from: 2, to: 1, text: 'Yes, already done' },
+        { from: 1, to: 0, text: 'Received, nothing to do' },
+      ],
+      firstResult: 'Customer updated in the CRM.',
+      againResult: 'Repeated notice ignored. Nothing was duplicated.',
+      running: 'Processing…',
+      pay: 'New payment',
+      repeat: 'Send it again',
+      note: 'Simulation',
+    },
+    projects: {
+      title: 'Projects',
+      code: 'Code',
+      download: 'Download',
+      all: 'See all on GitHub',
+      items: [
+        {
+          name: 'Aeonis',
+          repo: 'aeonis',
+          image: 'aeonis.webp',
+          text: 'A match recorder for Windows, with no account or cloud. Capture and encoding happen on the graphics card, and key plays in League of Legends and Counter-Strike 2 are marked automatically.',
+          stack: 'C++20, Qt 6, Direct3D 11, FFmpeg',
+          alt: 'Aeonis with a match open and events on the timeline',
+          download: true,
+        },
+        {
+          name: 'OpenSpeak',
+          repo: 'OpenSpeak',
+          image: 'openspeak.webp',
+          text: 'Screen, window or camera streaming straight between computers, with a self-hosted server for larger audiences.',
+          stack: 'C++20, Qt 6, WebRTC, Node.js',
+          alt: 'OpenSpeak with a live stream',
+          download: true,
+        },
+        {
+          name: 'Scanner',
+          repo: 'scanner-app',
+          image: 'scanner-app.webp',
+          text: 'Scans from a phone, anywhere, on a USB scanner plugged into a Raspberry Pi. Produces multi-page PDFs with OCR.',
+          stack: 'TypeScript, React, PWA, Caddy',
+          alt: 'Scan screen with document preview',
+        },
+        {
+          name: 'Orders and Inventory',
+          repo: 'order-mananger-crud',
+          image: 'order-mananger-crud.webp',
+          text: 'Order management with queues that update stock in the background and role-based permissions.',
+          stack: 'Laravel, PostgreSQL, Redis, React',
+          alt: 'Order list with statuses',
+        },
+        {
+          name: 'TechCycle',
+          repo: 'techcycle-integracao-sistemas-api',
+          image: 'techcycle.webp',
+          text: 'Electronics recycling backend split into microservices that communicate over Kafka.',
+          stack: 'Java, Spring Cloud, Kafka',
+          alt: 'Microservices registered in Eureka',
+        },
+        {
+          name: 'Mimir Pipeline',
+          repo: 'Mimir-Pipeline',
+          image: 'mimir-pipeline.webp',
+          text: 'My undergraduate thesis: compares code fixes from SonarQube findings, with and without LLM filtering.',
+          stack: 'Python, SonarQube, Docker',
+          alt: 'Mimir Pipeline demo report',
+        },
+      ],
     },
     work: {
-      title: 'Work',
-      more: 'Show more',
-      less: 'Show less',
+      title: 'Experience',
+      more: 'Details',
       jobs: [
         {
           period: 'Feb 2026 to now',
@@ -362,120 +383,27 @@ export const translations: Record<Locale, Translations> = {
         },
       ],
     },
-    projects: {
-      title: 'Projects',
-      intro: 'What I build outside work, from a gameplay recorder to planets in Minecraft.',
-      code: 'Code on GitHub',
-      download: 'Download for Windows',
-      aeonis: {
-        name: 'Aeonis',
-        pitch: 'A gameplay recorder that stays out of the game’s way.',
-        body: [
-          'It records matches on Windows with no account, cloud or telemetry. Frames are captured and encoded without leaving the graphics card.',
-          'In League of Legends and Counter-Strike 2, it reads the games’ local APIs and marks kills and objectives on the timeline.',
-        ],
-        stack: 'C++20, Qt 6, Direct3D 11, FFmpeg, WASAPI',
-        alt: 'Aeonis with a match open and detected events on the timeline',
-      },
-      openspeak: {
-        name: 'OpenSpeak',
-        pitch: 'Screen sharing with friends, on your own server.',
-        body: [
-          'Screen, window or camera with audio, straight from one computer to another. When the audience grows, an SFU server distributes the video and takes the load off the streamer.',
-          'It has a native Windows app with automatic updates, a web client and a mode with no server at all, over Tailscale.',
-        ],
-        stack: 'C++20, Qt 6, WebRTC, FFmpeg, Node.js',
-        alt: 'OpenSpeak with a room open and a live stream being watched',
-      },
-      scanner: {
-        name: 'Scanner',
-        pitch: 'A USB scanner turned into a phone app.',
-        body: [
-          'It scans multi-page PDFs with OCR, from anywhere. The Raspberry Pi opens a tunnel to the server, so there is no router setup and no need for a fixed IP at home.',
-          'Finding the scanner used to take about 7 seconds. I now detect the device directly on the USB port, and the app opens in about 35 ms.',
-        ],
-        steps: [
-          { name: 'Phone', text: 'The app opens in the browser or from the home screen.' },
-          { name: 'Server', text: 'Caddy takes the request and checks the access key.' },
-          { name: 'SSH tunnel', text: 'Carries the request to the home network.' },
-          { name: 'Raspberry Pi', text: 'scanservjs drives the device over USB.' },
-          { name: 'File', text: 'A copy goes to the server and downloads fast.' },
-        ],
-        stack: 'TypeScript, React, Material UI, PWA, Caddy, Raspberry Pi',
-        alt: 'Scan screen with the document preview and options for color, format and resolution',
-      },
-      othersTitle: 'More projects',
-      others: [
-        {
-          name: 'Space Blocks',
-          repo: 'spaceblocks-spheretest',
-          image: '../planet.webp',
-          text: 'A Minecraft mod that draws a flat, finite map as a planet, using an exponential projection in a shader. It reproduces Jeija’s Spheretest.',
-          stack: 'Java 21, NeoForge, GLSL',
-        },
-        {
-          name: 'Mimir Pipeline',
-          repo: 'Mimir-Pipeline',
-          image: 'mimir-pipeline.webp',
-          text: 'My undergraduate thesis. It compares code fixes suggested from SonarQube findings, with and without LLM filtering.',
-          stack: 'Python, SonarQube, Docker',
-        },
-        {
-          name: 'Orders and Inventory',
-          repo: 'order-mananger-crud',
-          image: 'order-mananger-crud.webp',
-          text: 'Order management where queues update stock in the background, with role-based permissions.',
-          stack: 'Laravel, PostgreSQL, Redis, React',
-        },
-        {
-          name: 'TechCycle',
-          repo: 'techcycle-integracao-sistemas-api',
-          image: 'techcycle.webp',
-          text: 'Electronics recycling built as microservices that notify each other over Kafka, behind a gateway.',
-          stack: 'Java, Spring Cloud, Kafka',
-        },
-      ],
-      all: 'All repositories',
-    },
-    buffer: {
-      title: 'How it saves what already happened',
-      idle: 'Video is recorded in 2-second pieces. The newest 15 are kept and the rest are thrown away. Start recording.',
-      recording: 'The green pieces are the last 30 seconds. Something good happened? Save it.',
-      saved: 'Clip saved. The pieces are simply joined, with no re-encoding, which is why it takes about 0.25 s.',
-      record: 'Record',
-      stop: 'Stop',
-      save: 'Save the last 30 s',
-      label: 'Replay buffer demo',
-    },
     about: {
       title: 'About',
-      paragraphs: [
-        'I started in 2023, in a university lab, digitizing administrative processes. Since then I’ve mostly worked where one system meets another: the payment that has to become a subscription, the CRM contact that has to become an invoice.',
-        'Off the clock I go to the other extreme, with video, graphics cards and C++. One side teaches me to take care of business rules, the other to respect every millisecond.',
-      ],
+      text: 'I live in Garanhuns, Brazil, and have worked in web development since 2023. I’m currently at Modifique Digital, working on payment and CRM integrations. Before that, I worked on a construction ERP and on the backend of a video course platform.',
       photoAlt: 'Photo of Jonas Santos',
       facts: [
-        { label: 'Education', text: 'Software Engineering at UPE, 2022 to 2026' },
-        { label: 'Paper', text: 'Co-author of “Avaliação de Qualidade de Código em Projetos Open Source” (code quality in open source projects), XVII Computer on the Beach, 2026' },
-        { label: 'Teaching', text: 'Software Quality teaching assistant at UPE, March to July 2026' },
+        { label: 'Education', text: 'Software Engineering, UPE, 2022 to 2026' },
+        { label: 'Publication', text: 'Co-author of “Avaliação de Qualidade de Código em Projetos Open Source” (code quality in open source projects), Computer on the Beach, 2026' },
+        { label: 'Teaching', text: 'Software Quality assistant, UPE, March to July 2026' },
         { label: 'Languages', text: 'Native Portuguese and B2 English' },
-      ],
-      factsTitle: 'Education and languages',
-      skillsTitle: 'What I work with',
-      skills: [
-        { label: 'Backend', text: 'Node.js, TypeScript, NestJS, Express, PHP, Laravel, Python, FastAPI' },
-        { label: 'Frontend and mobile', text: 'React, Next.js, Angular, Material UI, React Native' },
+        { label: 'Backend', text: 'Node.js, TypeScript, NestJS, Express, PHP, Laravel, Python' },
+        { label: 'Frontend', text: 'React, Next.js, Angular, Material UI, React Native' },
         { label: 'Data', text: 'PostgreSQL, SQL Server, MySQL, Redis' },
-        { label: 'Integrations', text: 'Stripe, Asaas, HubSpot, Pipedrive, n8n, ZapSign, OAuth 2.0, webhooks' },
+        { label: 'Integrations', text: 'Stripe, Asaas, HubSpot, Pipedrive, n8n, ZapSign, OAuth 2.0' },
         { label: 'Infrastructure', text: 'AWS, Docker, GitHub Actions, Linux, Caddy' },
-        { label: 'Desktop and video', text: 'C++20, Qt 6, Direct3D 11, FFmpeg, WebRTC' },
       ],
     },
     contact: {
-      title: 'Got a system that needs to talk to another?',
-      text: 'Tell me what you’re building. A job, a project or just a chat, all welcome.',
+      title: 'Let’s talk',
+      text: 'You can reach me by email or on LinkedIn.',
       copy: 'Copy email',
-      copied: 'Email copied',
+      copied: 'Copied',
     },
   },
 }
