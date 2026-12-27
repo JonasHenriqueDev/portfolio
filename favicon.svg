@@ -1,5 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" fill="#0a0a0a"/>
-  <rect x="2" y="2" width="60" height="60" fill="none" stroke="#ffffff" stroke-opacity=".25" stroke-width="2"/>
-  <text x="32" y="42" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="26" font-weight="700" fill="#ffffff">JS</text>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><path fill="#0d0c0b" d="M0 0h32v32H0z"/><path fill="#e3b23c" d="M15 5h7v16q0 7-7 7H9v-6h4q2 0 2-2z"/></svg>
