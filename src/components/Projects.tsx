@@ -36,7 +36,13 @@ export default function Projects() {
             <h3>{p.name}</h3>
             <p>{p.text}</p>
             <p className="soft">{p.stack}</p>
+            {p.demo?.access && <p className="soft">{p.demo.access}</p>}
             <div className="actions">
+              {p.demo && (
+                <a href={p.demo.url} aria-label={`${t.projects.demo}: ${p.name}`}>
+                  {t.projects.demo}
+                </a>
+              )}
               <a href={repo(p.repo)} aria-label={`${t.projects.code}: ${p.name}`}>
                 {t.projects.code}
               </a>

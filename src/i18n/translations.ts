@@ -1,3 +1,5 @@
+import { DELIVERY_HUB } from '../data/links'
+
 export type Locale = 'pt' | 'en'
 
 export type Job = {
@@ -18,6 +20,7 @@ export type Project = {
   stack: string
   alt: string
   download?: boolean
+  demo?: { url: string; access?: string }
 }
 
 export type Translations = {
@@ -25,7 +28,7 @@ export type Translations = {
   skip: string
   nav: { projects: string; work: string; about: string; contact: string; toggle: string; toggleLabel: string }
   hero: { intro: string; email: string }
-  projects: { title: string; code: string; download: string; all: string; previous: string; next: string; items: Project[] }
+  projects: { title: string; code: string; download: string; demo: string; all: string; previous: string; next: string; items: Project[] }
   work: { title: string; more: string; jobs: Job[] }
   about: { title: string; text: string; photoAlt: string; facts: { label: string; text: string }[] }
   contact: { title: string; text: string; copy: string; copied: string }
@@ -51,10 +54,20 @@ export const translations: Record<Locale, Translations> = {
       title: 'Projetos',
       code: 'Código',
       download: 'Baixar',
+      demo: 'Abrir demo',
       all: 'Ver todos no GitHub',
       previous: 'Projeto anterior',
       next: 'Próximo projeto',
       items: [
+        {
+          name: 'Delivery Hub',
+          repo: 'delivery-hub',
+          image: 'delivery-hub.webp',
+          text: 'Reúne num só painel os pedidos de vários apps de delivery, para redes com mais de uma loja. Cada pedido passa por filas, e o que falha é separado para reenvio. Os apps são simulados, nos formatos Open Delivery e iFood.',
+          stack: 'Python, FastAPI, AWS SQS e Lambda, PostgreSQL, React',
+          alt: 'Painel do Delivery Hub com a fila de pedidos e um pedido aberto',
+          demo: { url: DELIVERY_HUB, access: 'Entra sem conta, ou com demo@vale.demo e senha demo1234.' },
+        },
         {
           name: 'Aeonis',
           repo: 'aeonis',
@@ -122,13 +135,13 @@ export const translations: Record<Locale, Translations> = {
             'Arquitetura multitenant para sistemas multiempresa e adequação à LGPD.',
           ],
           more: [
-            'Telas novas e refatoração em dois sistemas em produção, com Angular, Next.js e React.',
+            'Telas novas e refatoração em dois sistemas em produção, com Next.js e React.',
             'Integrações com SMS, RCS, chamadas de voz e assinatura digital (ZapSign).',
             'Procedures, views e otimização de consultas no SQL Server.',
             'Diagnóstico de falhas entre APIs e webhooks, e levantamento de requisitos direto com clientes.',
             'LLMs integradas a formulários.',
           ],
-          stack: 'TypeScript, Node.js, Express, Angular, Next.js, React Native, SQL Server, AWS',
+          stack: 'TypeScript, Node.js, Express, Next.js, React Native, SQL Server, AWS',
         },
         {
           period: 'jan a dez 2025',
@@ -172,15 +185,15 @@ export const translations: Record<Locale, Translations> = {
       text: 'Moro em Garanhuns, Pernambuco, e trabalho com desenvolvimento web desde 2023. Hoje estou na Modifique Digital, com integrações de pagamento e CRM. Antes, passei por um ERP para construção civil e pelo backend de uma plataforma de videoaulas.',
       photoAlt: 'Foto de Jonas Santos',
       facts: [
-        { label: 'Formação', text: 'Engenharia de Software, UPE, 2022 a 2026' },
+        { label: 'Formação', text: 'Engenharia de Software, UPE, 2022 a 2027 (previsão)' },
         { label: 'Publicação', text: 'Coautor de “Avaliação de Qualidade de Código em Projetos Open Source”, Computer on the Beach, 2026' },
         { label: 'Monitoria', text: 'Qualidade de Software, UPE, março a julho de 2026' },
         { label: 'Idiomas', text: 'Português nativo e inglês B2' },
-        { label: 'Backend', text: 'Node.js, TypeScript, NestJS, Express, PHP, Laravel, Python' },
-        { label: 'Frontend', text: 'React, Next.js, Angular, Material UI, React Native' },
+        { label: 'Backend', text: 'Node.js, TypeScript, NestJS, Express, PHP, Laravel, Python, FastAPI' },
+        { label: 'Frontend', text: 'React, Next.js, Material UI, React Native' },
         { label: 'Dados', text: 'PostgreSQL, SQL Server, MySQL, Redis' },
         { label: 'Integrações', text: 'Stripe, Asaas, HubSpot, Pipedrive, n8n, ZapSign, OAuth 2.0' },
-        { label: 'Infraestrutura', text: 'AWS, Docker, GitHub Actions, Linux, Caddy' },
+        { label: 'Infraestrutura', text: 'AWS (Lambda, SQS, CloudFront, CloudWatch), Docker, GitHub Actions, Linux, Caddy' },
       ],
     },
     contact: {
@@ -209,10 +222,20 @@ export const translations: Record<Locale, Translations> = {
       title: 'Projects',
       code: 'Code',
       download: 'Download',
+      demo: 'Live demo',
       all: 'See all on GitHub',
       previous: 'Previous project',
       next: 'Next project',
       items: [
+        {
+          name: 'Delivery Hub',
+          repo: 'delivery-hub',
+          image: 'delivery-hub.webp',
+          text: 'Brings orders from several delivery apps into one panel, for chains with more than one store. Every order goes through queues, and failures are set aside to be resent. The apps are simulated, using the Open Delivery and iFood formats.',
+          stack: 'Python, FastAPI, AWS SQS and Lambda, PostgreSQL, React',
+          alt: 'Delivery Hub panel with the order queue and one order open',
+          demo: { url: DELIVERY_HUB, access: 'No account needed, or use demo@vale.demo with password demo1234.' },
+        },
         {
           name: 'Aeonis',
           repo: 'aeonis',
@@ -280,13 +303,13 @@ export const translations: Record<Locale, Translations> = {
             'Multi-tenant architecture for multi-company systems, and compliance with Brazil’s data protection law.',
           ],
           more: [
-            'New screens and refactoring across two production systems, with Angular, Next.js and React.',
+            'New screens and refactoring across two production systems, with Next.js and React.',
             'Integrations with SMS, RCS, voice calls and digital signatures (ZapSign).',
             'Stored procedures, views and query tuning in SQL Server.',
             'Tracing failures between APIs and webhooks, and gathering requirements directly with clients.',
             'LLMs integrated into forms.',
           ],
-          stack: 'TypeScript, Node.js, Express, Angular, Next.js, React Native, SQL Server, AWS',
+          stack: 'TypeScript, Node.js, Express, Next.js, React Native, SQL Server, AWS',
         },
         {
           period: 'Jan to Dec 2025',
@@ -330,15 +353,15 @@ export const translations: Record<Locale, Translations> = {
       text: 'I live in Garanhuns, Brazil, and have worked in web development since 2023. I’m currently at Modifique Digital, working on payment and CRM integrations. Before that, I worked on a construction ERP and on the backend of a video course platform.',
       photoAlt: 'Photo of Jonas Santos',
       facts: [
-        { label: 'Education', text: 'Software Engineering, UPE, 2022 to 2026' },
+        { label: 'Education', text: 'Software Engineering, UPE, 2022 to 2027 (expected)' },
         { label: 'Publication', text: 'Co-author of “Avaliação de Qualidade de Código em Projetos Open Source” (code quality in open source projects), Computer on the Beach, 2026' },
         { label: 'Teaching', text: 'Software Quality assistant, UPE, March to July 2026' },
         { label: 'Languages', text: 'Native Portuguese and B2 English' },
-        { label: 'Backend', text: 'Node.js, TypeScript, NestJS, Express, PHP, Laravel, Python' },
-        { label: 'Frontend', text: 'React, Next.js, Angular, Material UI, React Native' },
+        { label: 'Backend', text: 'Node.js, TypeScript, NestJS, Express, PHP, Laravel, Python, FastAPI' },
+        { label: 'Frontend', text: 'React, Next.js, Material UI, React Native' },
         { label: 'Data', text: 'PostgreSQL, SQL Server, MySQL, Redis' },
         { label: 'Integrations', text: 'Stripe, Asaas, HubSpot, Pipedrive, n8n, ZapSign, OAuth 2.0' },
-        { label: 'Infrastructure', text: 'AWS, Docker, GitHub Actions, Linux, Caddy' },
+        { label: 'Infrastructure', text: 'AWS (Lambda, SQS, CloudFront, CloudWatch), Docker, GitHub Actions, Linux, Caddy' },
       ],
     },
     contact: {
